@@ -14,7 +14,7 @@ export type HomeMarqueeProps = {
 export default async function HomeMarquee({ marquee }: HomeMarqueeProps) {
   if (!marquee) return null;
   return (
-    <section className="bg-marrom text-creme border-marrom-700 relative sticky top-0 z-5 grid h-12 w-full items-center justify-center border-y">
+    <section className="bg-marrom text-creme border-marrom-700 z-5 grid h-12 w-full items-center justify-center border">
       <Marquee speed={40}>
         <p className="pl-2 tracking-wide uppercase">
           {marquee?.map((word) => (

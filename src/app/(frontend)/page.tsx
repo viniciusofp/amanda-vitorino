@@ -1,16 +1,17 @@
 import config from "@/payload.config";
 import { getPayload } from "payload";
 
+import Artigos from "@/components/Artigos";
+import Rodape from "@/components/Contact";
 import { CustomRichText } from "@/components/CustomRichText";
+import Eixos from "@/components/Eixos";
+import Experience from "@/components/Experience";
 import HomeMarquee from "@/components/HomeMarquee";
-import Sidebar from "@/components/Sidebar";
-import StackingCards from "@/components/StackingCards";
-import { Media } from "@/payload-types";
-import { ArrowRight } from "lucide-react";
-import { Metadata } from "next";
-import Link from "next/link";
-import { ViewTransition } from "react";
+import Nav from "@/components/Nav";
+import Etapas from "@/components/Other";
 import TargetAudience from "@/components/TargetAudience";
+import { Button } from "@/components/ui/button";
+import { Metadata } from "next";
 
 export type BlogPageProps = {
   searchParams: Promise<{ page: string; preview: string }>;
@@ -60,80 +61,53 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
   return (
     <>
-      <div className="grid md:flex">
-        <Sidebar info={info} />
-        <main className="w-full">
-          <section className="bg-creme min-h-min w-full p-8 pb-20 md:h-[calc(100svh-3rem)]">
-            <h2 className="text-petroleo mb-8 font-serif text-[clamp(2.5rem,4svw,4rem)] leading-[1.1] tracking-tight text-balance lg:max-w-5/6">
-              {home.hero?.headline}
-            </h2>
-            <div className="prose-lg lg:prose-xl mb-16 leading-relaxed! text-pretty opacity-80 lg:max-w-5/6">
-              <CustomRichText data={home.hero?.lead as any}></CustomRichText>
+      <Nav />
+      <main className="bg-creme">
+        <HomeMarquee marquee={home.marquee as []} />
+        <section id="hero" className="bg-creme">
+          <div className="container mx-auto grid w-full items-center gap-8 px-6 py-8 md:flex md:py-12">
+            <div className="relative aspect-square overflow-hidden md:aspect-3/4">
+              <img
+                src={"/amanda.jpg"}
+                alt={
+                  "Amanda Vitorino - Advogada - Consultoria Jurídica e Estratégica em Políticas Públicas"
+                }
+                className="h-full w-full object-cover object-top md:object-center"
+              />
             </div>
-
-            <Link href="/about" className="group relative block w-fit">
-              <div className="pointer-events-none absolute top-0 left-0 z-1 hidden h-full w-0 py-6 duration-300 ease-[cubic-bezier(.06,.71,.28,.99)] group-hover:w-full sm:block">
-                <div className="h-full w-full rounded-xs bg-white shadow-sm [clip-path:polygon(0_0,97%_0,100%_50%,97%_100%,0_100%)]"></div>
+            <div className="">
+              <p className="mb-4 text-sm font-medium tracking-wider text-neutral-500 uppercase">
+                Olá, eu sou Amanda Vetorino
+              </p>
+              <h2 className="text-petroleo mb-4 font-serif text-[clamp(2rem,4svw,3rem)] leading-[1.1] tracking-tight text-balance">
+                Consultoria Jurídica e Estratégica em Políticas Públicas
+              </h2>
+              <div className="prose-lg lg:prose-xl mb-8 leading-relaxed! text-pretty text-neutral-600">
+                <CustomRichText data={home.hero?.lead as any}></CustomRichText>
               </div>
-              <div className="relative z-2 grid w-fit items-center gap-8 sm:flex">
-                <div className="border-creme-200 bg-creme relative w-36 shrink-0 overflow-hidden rounded-xs border p-1.5 lg:w-40">
-                  <div className="bg-creme absolute top-0 left-0 z-2 h-full w-full mix-blend-color duration-150 group-hover:opacity-0"></div>
-                  <ViewTransition name={"foto1"}>
-                    <img
-                      src={"/amanda.jpg"}
-                      alt={
-                        "Amanda Vitorino - Advogada - Consultoria Jurídica e Estratégica em Políticas Públicas"
-                      }
-                      className="w-full saturate-0 duration-150 group-hover:saturate-100"
-                    />
-                  </ViewTransition>
-                </div>
-                <div className="grid w-fit gap-3 text-sm leading-normal">
-                  <p className="text-creme-800 max-w-prose text-pretty">
-                    {home.about?.shortBio}
-                  </p>
-                  {home.about?.cta ? (
-                    <p className="text-marrom font-bold group-hover:underline">
-                      {home.about?.cta}
-                      <ArrowRight className="-mt-1 ml-1.5 inline-block size-4 duration-150 ease-in-out group-hover:size-5 group-hover:translate-x-0.5" />
-                    </p>
-                  ) : null}
-                </div>
+              <div className="flex items-center gap-3">
+                <a href="/#formacao">
+                  <Button variant={"outline"}>Conheça minha trajetória</Button>
+                </a>
+                <Button variant={"secondary"}>Agendar uma conversa</Button>
               </div>
-            </Link>
-          </section>
-          <HomeMarquee marquee={home.marquee as []} />
-          {/* <section className="bg-petroleo text-creme w-full px-8 py-24">
+            </div>
+          </div>
+        </section>
+        {/* <section className="bg-petroleo text-creme w-full px-8 py-24">
             <h2 className="mx-auto font-serif text-[clamp(1.75rem,4svw,4rem)] leading-none tracking-tight text-balance lg:max-w-5/6">
               Minha missão é fortalecer a capacidade institucional de governos e
               organizações por meio de soluções jurídicas estratégicas e de
               gestão pública.
             </h2>
           </section> */}
-          <StackingCards stackingCards={home.stackingCards} />
-          <TargetAudience />
-          <section className="flex min-h-svh items-center bg-white p-8">
-            <div id="contact" className="">
-              <h1 className="text-petroleo mb-4 font-serif text-[clamp(2.5rem,4svw,4rem)] leading-[1.1] tracking-tight">
-                Vamos conversar?
-              </h1>
-
-              <div className="prose-lg lg:prose-xl mb-16 leading-relaxed! text-pretty opacity-80 lg:max-w-5/6 lg:text-balance">
-                <p>
-                  Se sua prefeitura, órgão público ou mandato busca apoio para
-                  estruturar políticas públicas, qualificar processos
-                  legislativos ou desenvolver soluções institucionais com
-                  segurança jurídica, vamos conversar.
-                </p>
-              </div>
-              <div className="grid gap-3 text-sm sm:text-xl lg:text-2xl">
-                <p>11 976970327</p>
-                <p>contato@vitorinomeloadvg.com.br</p>
-              </div>
-            </div>
-          </section>
-        </main>
-      </div>
+        <Experience />
+        <Eixos />
+        <TargetAudience />
+        <Etapas />
+        <Artigos />
+        <Rodape />
+      </main>
     </>
   );
 }

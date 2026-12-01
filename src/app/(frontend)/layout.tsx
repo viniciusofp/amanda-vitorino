@@ -39,7 +39,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         className="bg-size-[120vw_100vh] bg-fixed font-sans antialiased"
         // style={{ backgroundImage: `url('/bg.jpg')` }}
       >
-        <div className="pointer-events-none fixed top-0 left-0 z-100 h-full w-full bg-[url('/groovepaper.webp')] bg-repeat opacity-50 mix-blend-multiply"></div>
+        <div className="pointer-events-none fixed top-0 left-0 z-100 h-full w-full bg-[url('/groovepaper.webp')] bg-repeat opacity-30 mix-blend-multiply"></div>
         <TooltipProvider>
           <LenisProvider>
             {/* <Nav /> */}

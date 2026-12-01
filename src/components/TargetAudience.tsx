@@ -1,48 +1,75 @@
-"use client";
+import { cn } from "@/lib/utils";
 
-export type TargetAudienceProps = {};
+export type TrajetoriaProps = {};
 
-export default function TargetAudience(props: TargetAudienceProps) {
+const areas = [
+  {
+    titulo: "Poder Legislativo",
+    texto:
+      "Assessoria parlamentar. Orçamento participativo, transparência, acompanhamento da atividade legislativa e elaboração de projetos de lei e outras proposições.",
+  },
+  {
+    titulo: "Administração Pública",
+    texto:
+      "Secretaria Municipal de Cultura. Gestão pública, formulação e implementação de políticas culturais e apoio à estruturação de instrumentos de gestão.",
+  },
+  {
+    titulo: "Cultura e Fomento Público",
+    texto:
+      "Spcine. Implementação da Lei Paulo Gustavo e da Política Nacional Aldir Blanc: editais, seleção, execução e prestação de contas.",
+  },
+  {
+    titulo: "Sociedade Civil e Advocacy",
+    texto:
+      "Atuação em advocacy, litigância estratégica e incidência institucional, incluindo projetos de lei e propostas legislativas para defesa de direitos e aprimoramento de políticas públicas.",
+  },
+];
+
+export default function Trajetoria(props: TrajetoriaProps) {
   return (
-    <section className="bg-creme min-h-svh w-full p-8 py-16">
-      <div className="mb-6 flex items-center gap-3">
-        <div className="bg-rosa border-rosa-300 h-2 w-2 rounded-full border"></div>
-        <h2 className="text-sm leading-none font-medium tracking-widest uppercase">
-          Público-alvo
+    <section id="publicos-alvo" className="bg-creme px-6 py-8 md:py-12">
+      <div className="container mx-auto">
+        <div className="mb-4 flex items-center justify-center gap-3">
+          <div className="bg-rosa border-rosa-300 relative h-2 w-2 rounded-full border">
+            <div className="bg-rosa border-rosa-300 absolute top-1/2 left-1/2 size-4 -translate-1/2 animate-pulse rounded-full opacity-30"></div>
+          </div>
+          <h2 className="text-sm leading-none font-medium tracking-wider text-neutral-500 uppercase">
+            Públicos-alvo
+          </h2>
+        </div>
+        <h2 className="text-petroleo mb-6 text-center font-serif text-3xl leading-[1.1] tracking-tight text-balance lg:text-4xl xl:text-[clamp(2.5rem,5svh,5rem)]">
+          Articulação entre setores
         </h2>
-      </div>
+        <p className="prose lg:prose-lg mx-auto mb-16 text-center leading-relaxed! text-pretty text-neutral-600 xl:text-[clamp(1rem,2.5svh,1.3rem)]">
+          Capacidade de integrar perspectivas de governos, mandatos
+          parlamentares e organizações da sociedade civil, transformando
+          demandas em políticas, normas e estratégias institucionais.
+        </p>
 
-      <p className="max-w-prose text-2xl leading-tight text-pretty lg:w-5/6 lg:text-[2.7svw]">
-        Soluções para governança pública começam com a compreensão dos desafios
-        e das oportunidades de cada instituição.
-      </p>
-      <div className="divide-petroleo/10 mt-8 grid divide-y">
-        <div className="py-8">
-          <h3 className="mb-2 text-lg leading-[1.2] font-bold text-balance">
-            Prefeituras e Secretarias Municipais
-          </h3>
-          <p className="max-w-prose text-pretty">
-            Soluções jurídicas e estratégicas para formular, implementar e
-            aprimorar políticas públicas, com foco em capacidade institucional.
-          </p>
-        </div>
-        <div className="py-8">
-          <h3 className="mb-2 text-lg leading-[1.2] font-bold text-balance">
-            Câmaras Municipais e Mandatos
-          </h3>
-          <p className="max-w-prose text-pretty">
-            Apoio técnico para construir soluções legislativas alinhadas às
-            demandas sociais e aos princípios da boa governança.
-          </p>
-        </div>
-        <div className="py-8">
-          <h3 className="mb-2 text-lg leading-[1.2] font-bold text-balance">
-            Cultura e Fomento Público
-          </h3>
-          <p className="max-w-prose text-pretty">
-            Estruturação de programas e instrumentos de fomento para promover
-            segurança jurídica, eficiência e boa execução de recursos públicos.
-          </p>
+        {/* Quatro áreas em quadrantes; o ponto no cruzamento marca a integração */}
+        <div className="relative grid md:grid-cols-2">
+          {areas.map((area, i) => (
+            <article
+              key={area.titulo}
+              className={cn(
+                "border-marrom/25 p-6 md:p-10",
+                i > 0 && "border-t",
+                i === 1 && "md:border-t-0 md:border-l",
+                i === 3 && "md:border-l",
+              )}
+            >
+              <h3 className="text-petroleo mb-3 text-xl leading-tight font-bold text-balance lg:text-2xl">
+                {area.titulo}
+              </h3>
+              <p className="max-w-prose leading-relaxed text-pretty text-neutral-700">
+                {area.texto}
+              </p>
+            </article>
+          ))}
+          <div
+            aria-hidden="true"
+            className="bg-rosa border-rosa-300 absolute top-1/2 left-1/2 hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border md:block"
+          />
         </div>
       </div>
     </section>

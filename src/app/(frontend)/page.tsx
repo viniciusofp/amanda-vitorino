@@ -66,7 +66,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         <HomeMarquee marquee={home.marquee as []} />
         <section id="hero" className="bg-creme">
           <div className="container mx-auto grid w-full items-center gap-8 px-6 py-8 md:flex md:py-12">
-            <div className="relative aspect-square overflow-hidden md:aspect-3/4">
+            <div className="relative aspect-square overflow-hidden rounded-xs md:aspect-3/4">
               <img
                 src={"/amanda.jpg"}
                 alt={
@@ -85,11 +85,17 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               <div className="prose-lg lg:prose-xl mb-8 leading-relaxed! text-pretty text-neutral-600">
                 <CustomRichText data={home.hero?.lead as any}></CustomRichText>
               </div>
-              <div className="flex items-center gap-3">
-                <a href="/#formacao">
-                  <Button variant={"outline"}>Conheça minha trajetória</Button>
+              <div className="grid items-center gap-3 sm:flex">
+                <a href="/#formacao" className="block">
+                  <Button className="w-full sm:w-auto" variant={"outline"}>
+                    Conheça minha trajetória
+                  </Button>
                 </a>
-                <Button variant={"secondary"}>Agendar uma conversa</Button>
+                <a href="/#contato" className="block">
+                  <Button className="w-full sm:w-auto" variant={"secondary"}>
+                    Entrar em contato
+                  </Button>
+                </a>
               </div>
             </div>
           </div>

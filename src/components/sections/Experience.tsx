@@ -356,7 +356,7 @@ export default function Experience(props: ExperienceProps) {
             </h2>
             <div className="prose lg:prose-lg leading-relaxed! text-pretty text-neutral-600 xl:text-[clamp(1rem,2.5svh,1.3rem)]">
               Com pós-graduações em Direito Constitucional, Direito Digital e
-              Inovação e Direitos Humanos e Lutas Sociais, e mestrando em Gestão
+              Inovação e Direitos Humanos e Lutas Sociais, e mestranda em Gestão
               de Políticas Públicas pelo IDP, minha trajetória profissional
               reúne experiências no Poder Legislativo, na Administração Pública
               e na sociedade civil.
@@ -364,12 +364,12 @@ export default function Experience(props: ExperienceProps) {
           </div>
         </div>
         <div className=" ">
-          <SectionTitle>Experiência Profissional</SectionTitle>
+          {/* <SectionTitle>Experiência Profissional</SectionTitle>
           <div className="mb-8 grid gap-6 rounded-sm bg-white p-4">
             {data.experiencias.map((exp, i) => {
               return <Exp key={exp.empresa + i} exp={exp} />;
             })}
-          </div>
+          </div> */}
 
           <SectionTitle>Formação Acadêmica</SectionTitle>
           <div className="mb-8 grid gap-6 rounded-sm bg-white p-4">
@@ -377,13 +377,13 @@ export default function Experience(props: ExperienceProps) {
               return <Edu key={edu.instituicao + edu.curso + i} edu={edu} />;
             })}
           </div>
-
+          {/* 
           <SectionTitle>Cursos e certificados</SectionTitle>
           <div className="mb-8 grid gap-6 rounded-sm bg-white p-4">
             {data.certificados.map((cert, i) => {
               return <Cert key={cert.nome + i} cert={cert} />;
             })}
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

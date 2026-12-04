@@ -27,7 +27,10 @@ const areas = [
 
 export default function Trajetoria(props: TrajetoriaProps) {
   return (
-    <section id="publicos-alvo" className="bg-creme px-6 py-8 md:py-12">
+    <section
+      id="publicos-alvo"
+      className="bg-creme px-6 py-8 pb-16 md:py-12 md:pb-20 xl:pb-24"
+    >
       <div className="container mx-auto">
         <div className="mb-4 flex items-center justify-center gap-3">
           <div className="bg-rosa border-rosa-300 relative h-2 w-2 rounded-full border">

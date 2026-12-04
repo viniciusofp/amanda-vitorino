@@ -1,9 +1,9 @@
 import Footer from "@/components/Footer";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import Nav from "@/components/Nav";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { WebVitals } from "@/components/WebVitals";
+import { WebVitals } from "@/components/analytics/WebVitals";
 import { DM_Mono, DM_Sans, DM_Serif_Display } from "next/font/google";
 import React from "react";
 import "./styles.css";
@@ -35,14 +35,11 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       lang="en"
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
     >
-      <body
-        className="bg-size-[120vw_100vh] bg-fixed font-sans antialiased"
-        // style={{ backgroundImage: `url('/bg.jpg')` }}
-      >
+      <body className="font-sans antialiased">
         <div className="pointer-events-none fixed top-0 left-0 z-100 h-full w-full bg-[url('/groovepaper.webp')] bg-repeat opacity-30 mix-blend-multiply"></div>
         <TooltipProvider>
           <LenisProvider>
-            {/* <Nav /> */}
+            <Nav />
             <div className="">
               {children}
               {/* Google Analytics - @next/third-parties optimized - loads after hydration */}
@@ -50,7 +47,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
               {/* Core Web Vitals Tracking */}
               <WebVitals />
             </div>
-            {/* <Footer /> */}
+            <Footer />
           </LenisProvider>
         </TooltipProvider>
 

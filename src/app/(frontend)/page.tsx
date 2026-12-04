@@ -1,17 +1,18 @@
 import config from "@/payload.config";
 import { getPayload } from "payload";
 
-import Artigos from "@/components/Artigos";
-import Rodape from "@/components/Contact";
+import Artigos from "@/components/sections/Artigos";
+import Footer from "@/components/Footer";
 import { CustomRichText } from "@/components/CustomRichText";
-import Eixos from "@/components/Eixos";
-import Experience from "@/components/Experience";
-import HomeMarquee from "@/components/HomeMarquee";
+import Eixos from "@/components/sections/Eixos";
+import Experience from "@/components/sections/Experience";
+import HomeMarquee from "@/components/sections/HomeMarquee";
 import Nav from "@/components/Nav";
-import Etapas from "@/components/Other";
-import TargetAudience from "@/components/TargetAudience";
+import Steps from "@/components/sections/Steps";
+import TargetAudience from "@/components/sections/TargetAudience";
 import { Button } from "@/components/ui/button";
 import { Metadata } from "next";
+import Hero from "@/components/sections/Hero";
 
 export type BlogPageProps = {
   searchParams: Promise<{ page: string; preview: string }>;
@@ -61,58 +62,17 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
   return (
     <>
-      <Nav />
       <main className="bg-creme">
-        <HomeMarquee marquee={home.marquee as []} />
-        <section id="hero" className="bg-creme">
-          <div className="container mx-auto grid w-full items-center gap-8 px-6 py-8 md:flex md:py-12">
-            <div className="relative aspect-square overflow-hidden rounded-xs md:aspect-3/4">
-              <img
-                src={"/amanda.jpg"}
-                alt={
-                  "Amanda Vitorino - Advogada - Consultoria Jurídica e Estratégica em Políticas Públicas"
-                }
-                className="h-full w-full object-cover object-top md:object-center"
-              />
-            </div>
-            <div className="">
-              <p className="mb-4 text-sm font-medium tracking-wider text-neutral-500 uppercase">
-                Olá, eu sou Amanda Vetorino
-              </p>
-              <h2 className="text-petroleo mb-4 font-serif text-[clamp(2rem,4svw,3rem)] leading-[1.1] tracking-tight text-balance">
-                Consultoria Jurídica e Estratégica em Políticas Públicas
-              </h2>
-              <div className="prose-lg lg:prose-xl mb-8 leading-relaxed! text-pretty text-neutral-600">
-                <CustomRichText data={home.hero?.lead as any}></CustomRichText>
-              </div>
-              <div className="grid items-center gap-3 sm:flex">
-                <a href="/#formacao" className="block">
-                  <Button className="w-full sm:w-auto" variant={"outline"}>
-                    Conheça minha trajetória
-                  </Button>
-                </a>
-                <a href="/#contato" className="block">
-                  <Button className="w-full sm:w-auto" variant={"secondary"}>
-                    Entrar em contato
-                  </Button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* <section className="bg-petroleo text-creme w-full px-8 py-24">
-            <h2 className="mx-auto font-serif text-[clamp(1.75rem,4svw,4rem)] leading-none tracking-tight text-balance lg:max-w-5/6">
-              Minha missão é fortalecer a capacidade institucional de governos e
-              organizações por meio de soluções jurídicas estratégicas e de
-              gestão pública.
-            </h2>
-          </section> */}
+        {home.marquee?.active && home.marquee.strings!.length > 0 ? (
+          <HomeMarquee marquee={home.marquee.strings as string[]} />
+        ) : null}
+
+        <Hero {...home.hero} />
         <Experience />
+        <Steps />
+        <Artigos />
         <Eixos />
         <TargetAudience />
-        <Etapas />
-        <Artigos />
-        <Rodape />
       </main>
     </>
   );

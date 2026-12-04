@@ -1,6 +1,5 @@
 import { getPayload } from "payload";
 
-import ExpandableContent from "@/components/ExpandableContent";
 import PreviewAlert from "@/components/PreviewAlert";
 import { RefreshRouteOnSave } from "@/components/RefreshRouteOnSave";
 import { Category, Post } from "@/payload-types";
@@ -119,8 +118,6 @@ export default async function BlogPost({
             ) : null}
           </div>
         ) : null}
-
-        {post.content ? <ExpandableContent content={post.content} /> : null}
       </div>
       {/* <About /> */}
     </div>

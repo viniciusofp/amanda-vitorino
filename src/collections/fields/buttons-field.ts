@@ -1,6 +1,7 @@
 import { LUCIDE_ICONS } from "@/lib/lucide-icons";
 import { Field } from "payload";
 import { linkField } from "./link-field";
+import urlField from "./url-field";
 
 export const buttonsField: Field = {
   name: "buttons",
@@ -8,25 +9,12 @@ export const buttonsField: Field = {
   labels: { singular: "Botão", plural: "Botões" },
   type: "array",
   fields: [
-    { name: "label", label: "Texto", type: "text", localized: true },
     {
-      name: "iconSlug",
-      label: "Ícone",
-      type: "select",
-      options: LUCIDE_ICONS as any,
-      admin: {
-        description: "Adicone um ícone https://lucide.dev/icons/",
-      },
-    },
-    {
-      name: "iconPosition",
-      label: "Posição do Ícone",
-      type: "radio",
-      options: [
-        { label: "À Direita", value: "right" },
-        { label: "À Esquerda", value: "left" },
-      ],
-      defaultValue: "left",
+      name: "label",
+      label: "Texto",
+      type: "text",
+      localized: true,
+      required: true,
     },
     {
       name: "variant",
@@ -40,7 +28,8 @@ export const buttonsField: Field = {
         { value: "link", label: "Link" },
       ],
       defaultValue: "default",
+      required: true,
     },
-    linkField,
+    { ...urlField, required: true },
   ],
 };

@@ -9,12 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-petroleo text-rosa border-rosa hover:bg-rosa hover:border-petroleo hover:text-petroleo",
-
+        default: "bg-petroleo text-white hover:bg-petroleo-800",
+        secondary: "bg-rosa text-petroleo hover:bg-rosa-100",
         outline:
           "border-border bg-white shadow-xs hover:bg-muted hover:text-petroleo aria-expanded:bg-muted border-petroleo aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary: "bg-petroleo text-white hover:bg-petroleo-700",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:

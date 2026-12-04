@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type EtapasProps = {};
+export type StepsProps = {};
 
 const etapas = [
   {
@@ -25,7 +25,7 @@ const etapas = [
   },
 ];
 
-export default function Etapas(props: EtapasProps) {
+export default function Steps(props: StepsProps) {
   return (
     <section className="px-6 py-16 md:py-24">
       <div className="from-petroleo to-petroleo-900 text-creme container mx-auto rounded-3xl bg-linear-to-tr p-8 md:p-12 lg:p-16">

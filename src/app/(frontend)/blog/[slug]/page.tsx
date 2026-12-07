@@ -109,8 +109,12 @@ export default async function BlogPost(props: BlogPostProps) {
 
   return (
     <div>
-      <RefreshRouteOnSave />
-      {preview ? <PreviewAlert /> : null}
+      {preview ? (
+        <>
+          <RefreshRouteOnSave />
+          <PreviewAlert />
+        </>
+      ) : null}
 
       <div className="mx-auto w-full max-w-3xl px-6 py-10 lg:py-16">
         <nav className="mb-10">

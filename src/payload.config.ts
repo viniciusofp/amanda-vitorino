@@ -15,7 +15,6 @@ import sharp from "sharp";
 import { Users } from "./collections/Users";
 import { Categories } from "./collections/Categories";
 import { BlogInfo } from "./collections/BlogInfo";
-import { Media } from "./collections/Media";
 import { Posts } from "./collections/Posts";
 import { HomePage } from "./collections/HomePage";
 
@@ -49,8 +48,8 @@ export default buildConfig({
       ],
     },
   },
-  globals: [BlogInfo, HomePage],
-  collections: [Posts, Media, Categories, Users],
+  globals: [HomePage, BlogInfo],
+  collections: [Posts, Categories, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
@@ -59,37 +58,10 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || "",
   }),
-  plugins: [
-    ...(process.env.S3_BUCKET &&
-    process.env.S3_ACCESS_KEY_ID &&
-    process.env.S3_SECRET_ACCESS_KEY &&
-    process.env.S3_REGION
-      ? [
-          s3Storage({
-            collections: {
-              media: true,
-            },
-            bucket: process.env.S3_BUCKET || "",
-            config: {
-              credentials: {
-                accessKeyId: process.env.S3_ACCESS_KEY_ID || "",
-                secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || "",
-              },
-              region: process.env.S3_REGION,
-              // ... Other S3 configuration
-            },
-          }),
-        ]
-      : []),
-  ],
+  plugins: [],
   sharp,
   i18n: {
     fallbackLanguage: "pt", // default
     supportedLanguages: { en, pt },
   },
-  email: resendAdapter({
-    defaultFromAddress: "contato@viniciusofp.com.br",
-    defaultFromName: "Vinícius Pereira - viniciusofp",
-    apiKey: process.env.RESEND_API_KEY || "",
-  }),
 });

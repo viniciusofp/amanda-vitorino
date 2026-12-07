@@ -46,7 +46,7 @@ export const linkField: Field = {
       name: "targetBlank",
       type: "checkbox",
       label: "Abrir em uma nova guia",
-      defaultValue: true,
+      defaultValue: false,
     },
   ],
 };

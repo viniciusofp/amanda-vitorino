@@ -3,56 +3,37 @@
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
-export type AtuacaoProps = {};
+export type FieldsProps = {
+  title: string;
+  content: string;
+  items: {
+    id?: string | null;
+    title: string;
+    content: string;
+  }[];
+};
 
-const eixos = [
-  {
-    titulo: "Políticas Públicas",
-    descricao: "Formulação, implementação, monitoramento e avaliação.",
-  },
-  {
-    titulo: "Governança Jurídica",
-    descricao:
-      "Segurança jurídica, gestão de riscos, pareceres estratégicos e suporte decisório.",
-  },
-  {
-    titulo: "Processo Legislativo",
-    descricao:
-      "Projetos de lei, técnica legislativa, monitoramento e assessoramento parlamentar.",
-  },
-  {
-    titulo: "Cultura e Fomento Público",
-    descricao:
-      "Editais, programas de incentivo, instrumentos jurídicos e financiamento público.",
-  },
-  {
-    titulo: "Inteligência Institucional",
-    descricao:
-      "Diagnósticos, análise normativa e produção de informações estratégicas.",
-  },
-];
-
-// Vértices do pentágono (o primeiro no topo), em um viewBox 240x240.
-const CENTER = 120;
-const RADIUS = 88;
-const vertices = eixos.map((_, i) => {
-  const angle = ((-90 + i * 72) * Math.PI) / 180;
-  return {
-    x: CENTER + RADIUS * Math.cos(angle),
-    y: CENTER + RADIUS * Math.sin(angle),
-  };
-});
-
-// Todas as ligações entre pares de vértices: cada eixo conversa com os outros quatro.
-const links = vertices.flatMap((_, a) =>
-  vertices.slice(a + 1).map((_, k) => [a, a + 1 + k] as const),
-);
-
-export default function Atuacao(props: AtuacaoProps) {
+export default function Fields({ title, content, items }: FieldsProps) {
   const [active, setActive] = useState<number | null>(null);
 
+  // Vértices do pentágono (o primeiro no topo), em um viewBox 240x240.
+  const CENTER = 120;
+  const RADIUS = 88;
+  const vertices = items.map((_, i) => {
+    const angle = ((-90 + i * (360 / items.length)) * Math.PI) / 180;
+    return {
+      x: CENTER + RADIUS * Math.cos(angle),
+      y: CENTER + RADIUS * Math.sin(angle),
+    };
+  });
+
+  // Todas as ligações entre pares de vértices: cada eixo conversa com os outros quatro.
+  const links = vertices.flatMap((_, a) =>
+    vertices.slice(a + 1).map((_, k) => [a, a + 1 + k] as const),
+  );
+
   return (
-    <section id="eixos" className="px-6 py-8 md:py-12">
+    <section id="fields" className="px-6 py-8 md:py-12">
       <div className="from-marrom-700 to-marrom-600 text-creme container mx-auto rounded-3xl bg-linear-to-tr p-8 md:p-12">
         {/* Introdução centralizada */}
         <div className="mx-auto flex flex-col items-center text-center">
@@ -98,20 +79,18 @@ export default function Atuacao(props: AtuacaoProps) {
             ))}
           </svg>
           <h2 className="text-creme mb-6 font-serif text-3xl leading-[1.1] tracking-tight text-balance lg:text-4xl xl:text-[clamp(2.5rem,5svh,5rem)]">
-            Atuação em 5 eixos
+            {title}{" "}
           </h2>
-          <div className="prose lg:prose-lg mx-auto leading-relaxed! text-pretty text-white xl:text-[clamp(1rem,2.5svh,1.3rem)]">
-            Desenvolvo soluções para fortalecer a governança pública, apoiar a
-            tomada de decisão e qualificar a atuação institucional. Minha
-            atuação se organiza em cinco eixos integrados:
-          </div>
+          <p className="prose lg:prose-lg mx-auto leading-relaxed! text-pretty text-white xl:text-[clamp(1rem,2.5svh,1.3rem)]">
+            {content}
+          </p>
         </div>
 
         {/* Eixos: coluna única no mobile/tablet, cinco colunas em telas grandes */}
-        <ul className="mt-10 grid justify-center md:mt-14 lg:grid-cols-5">
-          {eixos.map((eixo, i) => (
+        <ul className="mt-10 grid items-center justify-center md:mt-14 lg:flex">
+          {items.map((item, i) => (
             <li
-              key={eixo.titulo}
+              key={item.id}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(null)}
               className={cn(
@@ -125,10 +104,10 @@ export default function Atuacao(props: AtuacaoProps) {
                   active === i ? "text-rosa" : "text-creme-50",
                 )}
               >
-                {eixo.titulo}
+                {item.title}
               </h3>
               <p className="text-xs leading-normal text-pretty text-white/90 md:text-xs 2xl:text-sm">
-                {eixo.descricao}
+                {item.content}
               </p>
             </li>
           ))}

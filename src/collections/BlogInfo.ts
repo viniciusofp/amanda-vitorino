@@ -1,14 +1,11 @@
 import { revalidateGlobal } from "@/lib/revalidatePage";
-import { trimRichTextContent } from "@/lib/utils";
-import {
-  FixedToolbarFeature,
-  lexicalEditor,
-} from "@payloadcms/richtext-lexical";
-import type { GlobalConfig } from "payload";
+import type { Field, GlobalConfig } from "payload";
+import urlField from "./fields/url-field";
+import { linkField } from "./fields/link-field";
 
 export const BlogInfo: GlobalConfig = {
   slug: "blogInfo",
-  label: "Informações Gerais",
+  label: "Informações Gerais - Navegação - Rodapé",
   hooks: {
     afterChange: [revalidateGlobal],
   },
@@ -26,39 +23,31 @@ export const BlogInfo: GlobalConfig = {
       required: true,
     },
     {
-      name: "about",
-      label: "Bio",
-      type: "richText",
-      required: true,
-      editor: lexicalEditor({
-        features: ({ rootFeatures }) => [
-          ...rootFeatures,
-          FixedToolbarFeature({
-            applyToFocusedEditor: false, // Apply to focused editor
-            customGroups: {
-              format: {
-                // Custom configuration for format group
-              },
-            },
-          }),
-        ],
-      }),
-      hooks: {
-        beforeValidate: [
-          ({ value }) => {
-            return value ? trimRichTextContent(value) : undefined;
-          },
-        ],
-      },
+      name: "menu",
+      type: "array",
+      fields: [
+        { name: "label", label: "Nome", type: "text", required: true },
+        { ...linkField, required: true } as Field,
+      ],
     },
     {
-      name: "img",
-      label: "Imagem da Bio",
-      type: "upload",
-      relationTo: "media",
+      name: "footer",
+      label: "Rodapé",
+      type: "group",
+      fields: [
+        { name: "title", type: "text", label: "Título", required: true },
+        { name: "content", type: "textarea", label: "Título", required: true },
+        {
+          name: "contactForms",
+          type: "array",
+          label: "Formas de Contato",
+          fields: [
+            { name: "label", label: "Etiqueta", type: "text", required: true },
+            { name: "value", label: "Valor", type: "text", required: true },
+            { ...urlField, required: true } as Field,
+          ],
+        },
+      ],
     },
-    
-    { name: "email", type: "email", label: "E-mail" },
-    { name: "phone", type: "text", label: "Telefone" },
   ],
 };

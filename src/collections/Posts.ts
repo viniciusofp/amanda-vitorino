@@ -6,7 +6,7 @@ import {
 import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
 import type { CollectionConfig, Field } from "payload";
 import slugify from "slugify";
-import urlField from "./fields/url-field";
+import richTextExtension from "./hooks/RichTextExtension";
 
 export const Posts: CollectionConfig = {
   slug: "posts",
@@ -79,47 +79,20 @@ export const Posts: CollectionConfig = {
       unique: true,
     },
     {
+      ...richTextExtension,
       name: "content",
       label: "Conteúdo",
       type: "richText",
-      editor: lexicalEditor({
-        features: ({ rootFeatures }) => [
-          ...rootFeatures,
-          FixedToolbarFeature({
-            applyToFocusedEditor: false, // Apply to focused editor
-            customGroups: {
-              format: {
-                // Custom configuration for format group
-              },
-            },
-          }),
-        ],
-      }),
-      hooks: {
-        beforeValidate: [
-          ({ value }) => {
-            return value ? trimRichTextContent(value) : undefined;
-          },
-        ],
-      },
-    },
+    } as Field,
     {
-      name: "metadata",
-      label: "Informações",
-      type: "group",
-      fields: [
-    
-            {
-              name: "type",
-              label: "Categoria",
-              type: "relationship",
-              relationTo: "categories",
-              admin: {
-                description: "Ex.: curta-metragem, longa-metragem, etc...",
-              },
-              required: true,
-            },
-      ],
+      name: "category",
+      label: "Categoria",
+      type: "relationship",
+      relationTo: "categories",
+      admin: {
+        description: "Ex.: artigo, entrevista, etc...",
+      },
+      required: true,
     },
   ],
 };

@@ -7,7 +7,7 @@ import { CustomRichText } from "../CustomRichText";
 export type HeroProps = {
   kicker?: string | null;
   title: string;
-  content: string;
+  content: any;
   buttons?:
     | {
         label: string;
@@ -41,13 +41,17 @@ export default function Hero(props: HeroProps) {
           <h2 className="text-petroleo mb-4 font-serif text-[clamp(2rem,4svw,3rem)] leading-[1.1] tracking-tight text-balance">
             {title}
           </h2>
-          <div className="prose-lg lg:prose-xl mb-8 max-w-prose leading-relaxed! text-pretty text-neutral-600">
+          <div className="prose-lg lg:prose-xl mb-8 max-w-4xl leading-relaxed! text-pretty text-neutral-600">
             <CustomRichText data={content as any} />
           </div>
           {buttons && buttons.length > 0 ? (
             <div className="grid items-center gap-3 sm:flex">
-              {buttons.map((button) => (
-                <Link href={button.url} className="block">
+              {buttons.map((button, i) => (
+                <Link
+                  key={button.label + i}
+                  href={button.url}
+                  className="block"
+                >
                   <Button className="w-full sm:w-auto" variant={button.variant}>
                     {button.label}
                   </Button>

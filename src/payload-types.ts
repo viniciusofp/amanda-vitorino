@@ -68,7 +68,6 @@ export interface Config {
   blocks: {};
   collections: {
     posts: Post;
-    media: Media;
     categories: Category;
     users: User;
     'payload-kv': PayloadKv;
@@ -79,7 +78,6 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -92,12 +90,12 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
-    blogInfo: BlogInfo;
     home: Home;
+    blogInfo: BlogInfo;
   };
   globalsSelect: {
-    blogInfo: BlogInfoSelect<false> | BlogInfoSelect<true>;
     home: HomeSelect<false> | HomeSelect<true>;
+    blogInfo: BlogInfoSelect<false> | BlogInfoSelect<true>;
   };
   locale: null;
   widgets: {
@@ -151,12 +149,10 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
-  metadata: {
-    /**
-     * Ex.: curta-metragem, longa-metragem, etc...
-     */
-    type: string | Category;
-  };
+  /**
+   * Ex.: artigo, entrevista, etc...
+   */
+  category: string | Category;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -172,66 +168,6 @@ export interface Category {
   slug: string;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  /**
-   * Coloque o nome da foto e/ou uma descrição curta.
-   */
-  alt: string;
-  /**
-   * Coloque a fonte da imagem.
-   */
-  author?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    third?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    half?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    full?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -295,10 +231,6 @@ export interface PayloadLockedDocument {
         value: string | Post;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
-      } | null)
-    | ({
         relationTo: 'categories';
         value: string | Category;
       } | null)
@@ -357,78 +289,11 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   content?: T;
-  metadata?:
-    | T
-    | {
-        type?: T;
-      };
+  category?: T;
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  author?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-  sizes?:
-    | T
-    | {
-        thumbnail?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        third?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        half?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        full?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -506,41 +371,12 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blogInfo".
- */
-export interface BlogInfo {
-  id: string;
-  name: string;
-  description: string;
-  about: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  img?: (string | null) | Media;
-  email?: string | null;
-  phone?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home".
  */
 export interface Home {
   id: string;
-  marquee?: {
-    active?: boolean | null;
+  marquee: {
+    active: boolean;
     /**
      * Digite uma frase e pressione Enter
      */
@@ -549,7 +385,21 @@ export interface Home {
   hero: {
     kicker?: string | null;
     title: string;
-    content: string;
+    content: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     buttons?:
       | {
           label: string;
@@ -559,23 +409,104 @@ export interface Home {
         }[]
       | null;
   };
+  experience: {
+    active: boolean;
+    title: string;
+    content: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    experiences?:
+      | {
+          institution: string;
+          course: string;
+          degree?: string | null;
+          date?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  steps: {
+    active: boolean;
+    kicker?: string | null;
+    items: {
+      title: string;
+      content: string;
+      id?: string | null;
+    }[];
+  };
+  fields: {
+    active: boolean;
+    title: string;
+    content: string;
+    items: {
+      title: string;
+      content: string;
+      id?: string | null;
+    }[];
+  };
+  targetAudience: {
+    active: boolean;
+    kicker?: string | null;
+    title: string;
+    content: string;
+    items: {
+      title: string;
+      content: string;
+      id?: string | null;
+    }[];
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blogInfo_select".
+ * via the `definition` "blogInfo".
  */
-export interface BlogInfoSelect<T extends boolean = true> {
-  name?: T;
-  description?: T;
-  about?: T;
-  img?: T;
-  email?: T;
-  phone?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+export interface BlogInfo {
+  id: string;
+  name: string;
+  description: string;
+  menu?:
+    | {
+        label: string;
+        link: {
+          linkType?: ('external' | 'internal') | null;
+          url?: string | null;
+          internalContent?: {
+            relationTo: 'posts';
+            value: string | Post;
+          } | null;
+          targetBlank?: boolean | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  footer: {
+    title: string;
+    content: string;
+    contactForms?:
+      | {
+          label: string;
+          value: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -599,6 +530,103 @@ export interface HomeSelect<T extends boolean = true> {
           | {
               label?: T;
               variant?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  experience?:
+    | T
+    | {
+        active?: T;
+        title?: T;
+        content?: T;
+        experiences?:
+          | T
+          | {
+              institution?: T;
+              course?: T;
+              degree?: T;
+              date?: T;
+              id?: T;
+            };
+      };
+  steps?:
+    | T
+    | {
+        active?: T;
+        kicker?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              content?: T;
+              id?: T;
+            };
+      };
+  fields?:
+    | T
+    | {
+        active?: T;
+        title?: T;
+        content?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              content?: T;
+              id?: T;
+            };
+      };
+  targetAudience?:
+    | T
+    | {
+        active?: T;
+        kicker?: T;
+        title?: T;
+        content?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              content?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogInfo_select".
+ */
+export interface BlogInfoSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  menu?:
+    | T
+    | {
+        label?: T;
+        link?:
+          | T
+          | {
+              linkType?: T;
+              url?: T;
+              internalContent?: T;
+              targetBlank?: T;
+            };
+        id?: T;
+      };
+  footer?:
+    | T
+    | {
+        title?: T;
+        content?: T;
+        contactForms?:
+          | T
+          | {
+              label?: T;
+              value?: T;
               url?: T;
               id?: T;
             };

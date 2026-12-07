@@ -1,6 +1,6 @@
 "use client";
-import ReactPlayer from "react-player";
 import { cn } from "@/lib/utils";
+import ReactPlayer from "react-player";
 
 import type {
   DefaultNodeTypes,
@@ -14,10 +14,8 @@ import {
   LinkJSXConverter,
   RichText,
 } from "@payloadcms/richtext-lexical/react";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { collectionMap } from "./DynamicContentLink";
-import { Media } from "@/payload-types";
-import ImageGallery from "./blocks/ImageGallery";
 import Buttons from "./blocks/Buttons";
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
@@ -48,45 +46,15 @@ const CustomVideoEmbedComponent: React.FC<{
   );
 };
 
-const CustomUploadComponent: React.FC<{
+const CustomImageComponent: React.FC<{
   node: SerializedUploadNode;
 }> = ({ node }) => {
-  const [uploadDoc, setUploadDoc] = useState<any>();
-
-  useEffect(() => {
-    if (node.relationTo === "media") {
-      if (typeof node.value !== "object") {
-        fetchDoc();
-      } else {
-        setUploadDoc(node.value);
-      }
-    }
-  }, [node]);
-
-  const fetchDoc = async () => {
-    await fetch(`/api/media/${node.value}`)
-      .then((res) => res.json())
-      .then((res) => setUploadDoc(res));
-  };
-  if (!uploadDoc) return null;
-
   return (
     <figure className="">
-      <img
-        alt={uploadDoc.alt}
-        height={uploadDoc.height}
-        src={
-          uploadDoc?.sizes?.half?.url ||
-          uploadDoc?.sizes?.third?.url ||
-          uploadDoc.url
-        }
-        width={uploadDoc.width}
-        className="rounded-xs"
-      />
-      {uploadDoc.alt || uploadDoc.author ? (
+      <img alt={node.fields.url} src={node.fields.url} className="rounded-xs" />
+      {node.fields.alt ? (
         <figcaption className="not-prose mt-1 text-sm text-stone-400">
-          {uploadDoc.alt}{" "}
-          {uploadDoc.author ? <>(📸 {uploadDoc.author})</> : null}
+          {node.fields.alt}
         </figcaption>
       ) : null}
     </figure>
@@ -108,11 +76,9 @@ const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({
 }) => ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
-  // Override the default upload converter
-  upload: ({ node }) => {
-    return <CustomUploadComponent node={node} />;
-  },
+
   blocks: {
+    image: ({ node }: any) => <CustomImageComponent node={node} />,
     videoEmbed: ({ node }: any) => <CustomVideoEmbedComponent node={node} />,
     code: ({ node }: any) => {
       return (
@@ -122,7 +88,6 @@ const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({
         ></div>
       );
     },
-    imageGallery: ({ node }: any) => <ImageGallery node={node} />,
 
     buttons: ({ node }: any) => {
       return <ButtonsBlock node={node} />;

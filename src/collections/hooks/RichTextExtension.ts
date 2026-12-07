@@ -6,7 +6,6 @@ import {
 } from "@payloadcms/richtext-lexical";
 import { Field } from "payload";
 import urlField from "../fields/url-field";
-import { imageField } from "../fields/image-field";
 import { buttonsField } from "../fields/buttons-field";
 
 const richTextExtension: Partial<Field> = {
@@ -25,7 +24,11 @@ const richTextExtension: Partial<Field> = {
         blocks: [
           {
             slug: "videoEmbed",
-            fields: [urlField, imageField],
+            fields: [urlField],
+          },
+          {
+            slug: "image",
+            fields: [{ name: "alt", label: "Legenda", type: "text" }, urlField],
           },
           {
             slug: "code",

@@ -14,7 +14,7 @@ type DynamicContentLinkProps = {
 };
 
 export const collectionMap: any = {
-  posts: "",
+  posts: "/blog",
   pages: "",
 };
 

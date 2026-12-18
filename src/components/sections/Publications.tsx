@@ -33,7 +33,7 @@ export default async function Publications() {
     collection: "posts",
     where: { _status: { equals: "published" } },
     sort: "-createdAt",
-    limit: 2,
+    limit: 4,
     depth: 1, // necessário para trazer o nome da categoria
     draft: false,
   });
@@ -42,9 +42,11 @@ export default async function Publications() {
     <section className="bg-creme my-12 px-6">
       <div className="container mx-auto">
         <div className="mb-10 flex flex-col gap-4 pt-8 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <h2 className="text-petroleo font-serif text-3xl leading-[1.1] tracking-tight text-balance lg:text-4xl xl:text-5xl">
-            Publicações
-          </h2>
+          <Link href="/blog">
+            <h2 className="text-petroleo hover:text-petroleo-800 font-serif text-3xl leading-[1.1] tracking-tight text-balance lg:text-4xl xl:text-5xl">
+              Publicações
+            </h2>
+          </Link>
           <div className="flex flex-wrap gap-6">
             <Link href="/blog" className={linkClassName}>
               Ver todas as publicações
@@ -55,7 +57,7 @@ export default async function Publications() {
         {posts.length === 0 ? (
           <p className="text-neutral-600">Ainda não há publicações.</p>
         ) : (
-          <ul className="grid gap-8 sm:grid-cols-2">
+          <ul className="grid gap-8 gap-y-16 sm:grid-cols-2">
             {posts.map((item) => (
               <li key={item.id} className="grid">
                 <DynamicContentLink slug={item.slug} collection="posts">

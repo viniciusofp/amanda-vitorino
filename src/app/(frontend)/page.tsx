@@ -31,25 +31,32 @@ export default async function Homepage({}: BlogPageProps) {
   return (
     <>
       <main className="bg-creme">
-        {home.marquee?.active && home.marquee.strings!.length > 0 ? (
+        {home.marquee?.active &&
+        home.marquee.strings &&
+        home.marquee.strings?.length > 0 ? (
           <HomeMarquee marquee={home.marquee.strings as string[]} />
         ) : null}
 
         <Hero {...home.hero} />
 
-        {home.experience?.active && home.experience.experiences!.length > 0 ? (
+        {home.experience?.active &&
+        home.experience.experiences &&
+        home.experience.experiences?.length > 0 ? (
           <Experience {...home.experience} />
         ) : null}
-        {home.steps?.active && home.steps.items!.length > 0 ? (
+        {home.steps?.active &&
+        home.steps.items &&
+        home.steps.items?.length > 0 ? (
           <Steps {...home.steps} />
         ) : null}
         <Publications />
 
-        {home.fields?.active && home.fields.items!.length > 0 ? (
+        {home.fields?.active && home.fields.items?.length > 0 ? (
           <Fields {...home.fields} />
         ) : null}
 
         {home.targetAudience?.active &&
+        home.targetAudience.items &&
         home.targetAudience.items!.length > 0 ? (
           <TargetAudience {...home.targetAudience} />
         ) : null}
